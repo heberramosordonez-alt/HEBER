@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Inventario — Empresa de Bollos</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0d47a1, #1976d2, #42a5f5);
+      color: #fff;
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    header {
+      background-color: #002b5b;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      color: #ffeb3b;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      letter-spacing: 1px;
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+    }
+
+    .container {
+      display: none;
+      padding: 50px;
+      margin: 50px auto;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      width: 90%;
+      max-width: 900px;
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      color: #fff59d;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    }
+
+    p {
+      color: #e3f2fd;
+    }
+
+    button {
+      background: linear-gradient(90deg, #ffb300, #ff8f00);
+      border: none;
+      color: #fffdf5;
+      font-weight: bold;
+      padding: 15px 20px;
+      border-radius: 40px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+      width: 80%;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.25);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #ffca28, #ff9800);
+      transform: scale(1.05);
+    }
+
+    .form-group {
+      text-align: left;
+      margin-top: 15px;
+    }
+
+    label {
+      color: #ffeb3b;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #64b5f6;
+      background-color: #e3f2fd;
+      color: #0d47a1;
+      font-weight: 500;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background-color: #fff;
+      color: #333;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      border: 1px solid #bbdefb;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #1976d2;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #e3f2fd;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #fff59d;
+      font-size: 14px;
+      background-color: rgba(0,0,0,0.3);
+      padding: 10px;
+      border-radius: 10px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header> Sistema de Inventario — Empresa de Bollos</header>
+
+  
+  <div id="inicio" class="container" style="display:block;">
+    <h1>Bienvenido al Sistema de Inventario</h1>
+    <p>Administra tus productos y categorías de forma eficiente.</p>
+    <button onclick="mostrarCategorias()">Ir a Categorías</button>
+  </div>
+
+  
+  <div id="categorias" class="container">
+    <h2>Crear Categorías</h2>
+
+    <div class="form-group">
+      <label for="nombres">Nombres del usuario:</label>
+      <input type="text" id="nombres" placeholder="">
+    </div>
+
+    <div class="form-group">
+      <label for="apellidos">Apellidos del usuario:</label>
+      <input type="text" id="apellidos" placeholder="">
+    </div>
+
+    <div class="form-group">
+      <label for="documento">Número de documento:</label>
+      <input type="text" id="documento" placeholder="">
+    </div>
+
+    <div class="form-group">
+      <label for="categoria">Nombre de la categoría:</label>
+      <input type="text" id="categoria" placeholder="">
+    </div>
+
+    <div class="form-group">
+      <label for="descripcion">Descripción:</label>
+      <input type="text" id="descripcion" placeholder="">
+    </div>
+
+    <div class="form-group">
+      <label for="estado">Estado:</label>
+      <select id="estado">
+        <option value="">Seleccione...</option>
+        <option value="Activa">Activa</option>
+        <option value="Inactiva">Inactiva</option>
+      </select>
+    </div>
+
+    <button onclick="guardarCategoria()">Guardar Categoría</button>
+    <button onclick="volverInicio()">Volver al Inicio</button>
+
+    <table id="tablaCategorias">
+      <thead>
+        <tr>
+          <th>Nombres</th>
+          <th>Apellidos</th>
+          <th>Documento</th>
+          <th>Categoría</th>
+          <th>Descripción</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <footer></footer>
+
+  <script>
+    function mostrarCategorias() {
+      document.getElementById('inicio').style.display = 'none';
+      document.getElementById('categorias').style.display = 'block';
+    }
+
+    function volverInicio() {
+      document.getElementById('inicio').style.display = 'block';
+      document.getElementById('categorias').style.display = 'none';
+    }
+
+    function guardarCategoria() {
+      const nombres = document.getElementById('nombres').value.trim();
+      const apellidos = document.getElementById('apellidos').value.trim();
+      const documento = document.getElementById('documento').value.trim();
+      const categoria = document.getElementById('categoria').value.trim();
+      const descripcion = document.getElementById('descripcion').value.trim();
+      const estado = document.getElementById('estado').value;
+
+      if (!nombres || !apellidos || !documento || !categoria || !descripcion || !estado) {
+        alert(" Por favor, complete todos los campos.");
+        return;
+      }
+
+      const tabla = document.getElementById('tablaCategorias').querySelector('tbody');
+      const fila = document.createElement('tr');
+      fila.innerHTML = `
+        <td>${nombres}</td>
+        <td>${apellidos}</td>
+        <td>${documento}</td>
+        <td>${categoria}</td>
+        <td>${descripcion}</td>
+        <td>${estado}</td>
+      `;
+      tabla.appendChild(fila);
+
+      document.getElementById('nombres').value = "";
+      document.getElementById('apellidos').value = "";
+      document.getElementById('documento').value = "";
+      document.getElementById('categoria').value = "";
+      document.getElementById('descripcion').value = "";
+      document.getElementById('estado').value = "";
+
+      alert("✅ Categoría agregada correctamente.");
+    }
+  </script>
+
+</body>
+</html>
